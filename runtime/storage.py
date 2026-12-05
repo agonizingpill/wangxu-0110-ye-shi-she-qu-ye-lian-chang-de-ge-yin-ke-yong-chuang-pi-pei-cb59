@@ -58,7 +58,7 @@ def connect(path=None):
     path = Path(path) if path is not None else location()
     if str(path) != ":memory:":
         path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path, timeout=8)
+    conn = sqlite3.connect(path, timeout=8, isolation_level=None)
     conn.row_factory = sqlite3.Row
     try:
         conn.execute("PRAGMA busy_timeout=8000")

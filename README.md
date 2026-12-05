@@ -12,7 +12,7 @@
     python3 -m app call active-contract --role viewer --body '{}'
     python3 -m app call search --role viewer --body '{"day":"2026-12-18","starts":1140,"ends":1280,"group_size":6,"minimum_duration":45,"district":"South"}'
 
-演示在临时数据库依次获取可预约结果、确认一项预留，并尝试为同一窗口重复占位。正式运行时在数据目录使用 SQLite WAL。查看 [服务命令](docs/http.md)、[隔音测次](docs/acoustics.md) 和 [预约流程](docs/rehearsal-window.md)。
+演示在临时数据库依次获取可预约结果、确认一项预留，并尝试为同一窗口重复占位。正式运行时在数据目录使用 SQLite WAL。查看 [服务命令](docs/http.md)、[隔音测次](docs/acoustics.md)、[预约流程](docs/rehearsal-window.md) 和 [夜练投诉归责](docs/complaints.md)。
 
 ## Docker
 

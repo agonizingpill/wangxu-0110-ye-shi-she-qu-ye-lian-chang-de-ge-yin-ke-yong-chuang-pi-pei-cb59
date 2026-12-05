@@ -1,6 +1,6 @@
 """Validate snapshots against current records before holding or confirming windows."""
 from runtime.errors import BusinessError
-from domain import contracts, input_fields as parse, rooms, suggestions
+from domain import complaints, contracts, input_fields as parse, rooms, suggestions
 
 
 def get(conn, ref):
@@ -16,6 +16,8 @@ def current_choice(conn, result_id, opening_id):
     active = contracts.active(conn)
     if (active["name"], active["epoch"]) != (result["contract"], result["epoch"]):
         raise BusinessError("Feature contract changed; search again")
+    if result["complaint_version"] != complaints.epoch(conn):
+        raise BusinessError("Complaint decisions changed; search again")
     slot = rooms.opening(conn, opening_id)
     chronology = (
         result["day"],
